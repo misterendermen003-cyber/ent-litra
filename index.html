@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>ЕНТ · Русская литература подготовка</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+<link href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;📚&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
 <style>
 :root{--bg:#FAF8F5;--card:#fff;--sub:#F3EFEA;--tx:#1E2025;--mu:#575B66;--bd:#E6E1D8;--ac:#2B4C7E;--soft:#EBF0F7;--ok:#1B6B3A;--okbg:#E7F5EC;--okbd:#B7DEC4;--bad:#B42318;--badbg:#FDECEA;--badbd:#F2B8B2;color-scheme:light}
 :root[data-theme=dark]{--bg:#141619;--card:#1E2126;--sub:#262A31;--tx:#EAE8E3;--mu:#B0B3BC;--bd:#2E323B;--ac:#6D9AE0;--soft:#232E3F;--ok:#7CD49B;--okbg:#1D3528;--okbd:#2D5A41;--bad:#F29B92;--badbg:#3A1E1B;--badbd:#6B3530;color-scheme:dark}
@@ -75,17 +76,211 @@ nav button.on{background:var(--ac);color:var(--card)}
 body.fs header,body.fs nav{display:none}
 body.fs #tropes{top:env(safe-area-inset-top,0px);bottom:0}
 body.fs #fsb{top:calc(env(safe-area-inset-top,0px) + 8px)}
+
+/* ================= LITERA · visual redesign ================= */
+:root{
+  --bg:#F5F3EE;--card:#FFFEFA;--sub:#ECEBE4;--tx:#22251F;--mu:#77796F;
+  --bd:#E1E0D7;--ac:#526B50;--soft:#E5EADF;--ok:#526B50;
+  --okbg:#E8EEE4;--okbd:#CBD6C5;--bad:#A94C43;--badbg:#F8E9E6;--badbd:#E8C5BF;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#171B18;--card:#202720;--sub:#293229;--tx:#EAECE5;--mu:#AAB2A5;
+  --bd:#394338;--ac:#A6B99A;--soft:#303D30;--ok:#A6C19B;
+  --okbg:#29382A;--okbd:#455D43;--bad:#E5A39A;--badbg:#3A2927;--badbd:#68423D;
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em;background:var(--bg);padding-bottom:calc(108px + env(safe-area-inset-bottom,0px));}
+body::before{background:var(--bg)}
+header{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid color-mix(in srgb,var(--bd) 76%,transparent);padding:12px 18px 10px;}
+.row{max-width:820px;}
+.tt b{font-family:Georgia,"Times New Roman",serif;font-size:1.16rem;letter-spacing:.16em;font-weight:700;}
+.tt .mu{font-size:.72rem;letter-spacing:.015em;margin-top:3px;}
+.bar{height:4px;background:var(--bd);margin-top:10px;}
+.bar i{background:var(--ac);border-radius:99px;}
+.ic{width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--card) 76%,transparent);border-color:var(--bd);transition:transform .25s,background .25s;}
+.ic:active{transform:scale(.92);}
+main{max-width:820px;padding:18px 18px 32px;}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;letter-spacing:-.025em;margin:0 0 8px;}
+.mu{color:var(--mu);line-height:1.55;}
+.card{background:var(--card);border:1px solid color-mix(in srgb,var(--bd) 76%,transparent);border-radius:20px;margin-bottom:14px;box-shadow:0 8px 28px rgba(38,43,34,.035);}
+.card.pad{padding:20px;}
+.card.wk{background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;box-shadow:none;margin:0;overflow:visible;}
+.wh{padding:19px 5px;gap:13px;align-items:center;}
+.wn{width:43px;height:43px;display:grid;place-items:center;padding:0;border-radius:14px;background:var(--soft);color:var(--ac);font-family:Georgia,serif;font-size:.9rem;font-weight:700;}
+.wt{gap:4px;}
+.wt b{font-size:1rem;font-weight:650;letter-spacing:-.025em;}
+.wt .mu{font-size:.77rem;}
+.wp{font-size:.78rem;color:var(--ac);font-variant-numeric:tabular-nums;}
+.wk.done .wn{background:var(--ac);color:#fff;}
+.wk .body{background:color-mix(in srgb,var(--card) 72%,transparent);border:1px solid var(--bd);border-radius:18px;padding:8px 15px 15px;margin:0 0 16px;animation:litera-open .32s ease both;}
+.th{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);margin-top:16px;margin-bottom:6px;}
+.it{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--bd) 65%,transparent);font-size:.88rem;line-height:1.45;}
+.it:last-of-type{border-bottom:0;}
+.chip{min-width:90px;border-radius:999px;padding:5px 9px;font-size:.7rem;letter-spacing:0;}
+.chip.s1{background:#E8EDE4;color:#526B50;border-color:#D3DDCC;}
+.chip.s2{background:#DCE7D7;color:#405B3D;border-color:#C7D5C0;}
+.chip.s3{background:var(--ac);color:white;border-color:var(--ac);}
+:root[data-theme=dark] .chip.s1{background:#303D30;color:#C0D2B6;border-color:#455D43;}
+:root[data-theme=dark] .chip.s2{background:#344531;color:#C7D9BD;border-color:#526A4E;}
+.bm,.sel{border-radius:12px;background:var(--sub);border-color:var(--bd);padding:10px 12px;}
+.qt{border-top:1px solid var(--bd);margin-top:16px;padding-top:14px;}
+.btn{background:var(--ac);color:#fff;border-radius:999px;padding:11px 18px;font-size:.88rem;font-weight:650;box-shadow:0 5px 14px color-mix(in srgb,var(--ac) 18%,transparent);transition:transform .2s,filter .2s;}
+.btn:active{transform:scale(.97);filter:brightness(.94);}
+.btn:disabled{box-shadow:none;}
+.mini{border-radius:999px;padding:7px 12px;}
+#app>.card:not(.wk){padding:20px;border-radius:20px;}
+#app>.card:not(.wk) h2{margin-bottom:8px;}
+#app>.card:not(.wk) .btn{margin-top:9px;margin-right:5px;}
+.hr{padding:12px 0;border-color:var(--bd);}
+nav{left:50%;right:auto;transform:translateX(-50%);width:min(470px,calc(100% - 28px));bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:470px;gap:3px;padding:6px;border-radius:22px;
+  background:color-mix(in srgb,var(--card) 78%,transparent);border:1px solid color-mix(in srgb,var(--bd) 72%,transparent);
+  box-shadow:0 12px 38px rgba(30,38,29,.13),inset 0 1px 0 rgba(255,255,255,.52);
+  backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);
+}
+nav button{position:relative;border-radius:16px;padding:10px 4px;font-size:.76rem;font-weight:650;letter-spacing:-.01em;transition:background .28s,color .28s,transform .2s;}
+nav button:active{transform:scale(.95);}
+nav button.on{background:var(--ac);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 22%,transparent);}
+#tropes iframe{background:var(--bg);}
+#quiz{background:var(--bg);}
+.opt{border-radius:15px;transition:transform .18s,border-color .18s,background .18s;}
+.opt:active{transform:scale(.99);}
+
+/* Editorial hero + CSS 3D book */
+.litera-hero{position:relative;isolation:isolate;overflow:hidden;margin:2px 0 26px;padding:18px 19px 20px;border-radius:24px;background:#E9ECE4;color:#242A22;min-height:300px;}
+:root[data-theme=dark] .litera-hero{background:#29342A;color:#EEF0E8;}
+.litera-hero:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;border:1px solid rgba(82,107,80,.13);border-radius:50%;right:-100px;top:72px;box-shadow:0 0 0 24px rgba(82,107,80,.035),0 0 0 48px rgba(82,107,80,.025);}
+.litera-hero-top{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-bottom:13px;border-bottom:1px solid rgba(48,65,47,.18);font-size:.58rem;line-height:1.3;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#66745F;}
+:root[data-theme=dark] .litera-hero-top{color:#B8C7AE;border-color:rgba(220,230,210,.18);}
+.litera-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(105px,.75fr);align-items:center;gap:4px;min-height:238px;padding-top:16px;}
+.litera-hero-copy{position:relative;z-index:2;min-width:0;}
+.litera-eyebrow{margin:0 0 12px;font-size:.6rem;font-weight:800;letter-spacing:.15em;color:#66745F;}
+:root[data-theme=dark] .litera-eyebrow{color:#B8C7AE;}
+.litera-title{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.065em;line-height:.98;font-size:clamp(2.3rem,8.4vw,4.25rem);margin:0;}
+.litera-title em{font-weight:400;color:#64785D;}
+:root[data-theme=dark] .litera-title em{color:#B4C7A7;}
+.litera-description{max-width:270px;margin:14px 0 0;font-size:.78rem;line-height:1.5;color:#697164;}
+:root[data-theme=dark] .litera-description{color:#C0C9BA;}
+.litera-hero-foot{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:.63rem;font-weight:700;letter-spacing:.04em;color:#53664E;}
+.litera-foot-dot{width:6px;height:6px;border-radius:50%;background:#718A68;box-shadow:0 0 0 4px rgba(113,138,104,.13);}
+.litera-object{position:relative;min-width:0;height:190px;display:grid;place-items:center;perspective:700px;}
+.litera-book-shadow{position:absolute;width:116px;height:18px;border-radius:50%;background:rgba(40,50,37,.23);filter:blur(12px);bottom:16px;transform:rotate(-13deg);}
+.litera-book{position:relative;width:112px;height:158px;transform-style:preserve-3d;transform:rotateY(-25deg) rotateX(4deg) rotateZ(-5deg);animation:litera-float 6s ease-in-out infinite;}
+.litera-book:before{content:"";position:absolute;left:8px;right:-7px;bottom:-5px;height:12px;background:repeating-linear-gradient(to bottom,#E5E0D2 0 1px,#BEB9AA 1px 2px);transform:skewY(7deg);border-radius:0 2px 4px 0;}
+.litera-book:after{content:"";position:absolute;top:3px;bottom:1px;right:-8px;width:9px;background:linear-gradient(90deg,#C7C8B6,#F5F0E2 45%,#B4B6A5);transform:skewY(-7deg);border-radius:0 3px 3px 0;}
+.litera-book-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:13px 11px 12px 15px;border-radius:3px 7px 7px 3px;background:linear-gradient(125deg,#71866A,#50684E 72%,#40563F);color:#F2F0E5;box-shadow:inset 4px 0 7px rgba(255,255,255,.12),inset -2px 0 4px rgba(20,35,20,.2),5px 8px 18px rgba(30,42,28,.2);transform:translateZ(5px);}
+.litera-book-cover:before{content:"";position:absolute;inset:7px;border:1px solid rgba(238,235,215,.42);border-radius:2px;pointer-events:none;}
+.litera-book-cover small{font-size:5px;letter-spacing:.16em;font-weight:700;}
+.litera-book-cover strong{font-family:Georgia,serif;font-size:18px;line-height:.94;letter-spacing:-.05em;font-weight:500;}
+.litera-book-cover span{font-size:6px;letter-spacing:.2em;}
+.litera-book-ornament{position:absolute;right:14px;top:37px;width:26px;height:26px;border:1px solid rgba(239,235,215,.6);border-radius:50%;}
+.litera-book-ornament:before,.litera-book-ornament:after{content:"";position:absolute;background:rgba(239,235,215,.68);left:50%;top:50%;transform:translate(-50%,-50%);}
+.litera-book-ornament:before{width:1px;height:36px;}
+.litera-book-ornament:after{height:1px;width:36px;}
+.litera-book-spine{position:absolute;z-index:3;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,#354A35,#70866A);transform:translateZ(6px);border-radius:3px 0 0 3px;}
+.litera-section-label{display:flex;align-items:center;gap:10px;margin:5px 0 13px;color:var(--mu);font-size:.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+.litera-section-label:after{content:"";height:1px;flex:1;background:var(--bd);}
+@keyframes litera-float{0%,100%{transform:translateY(0) rotateY(-25deg) rotateX(4deg) rotateZ(-5deg)}50%{transform:translateY(-8px) rotateY(-19deg) rotateX(2deg) rotateZ(-3deg)}}
+@keyframes litera-open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes litera-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+#app>.card{animation:litera-rise .42s both;}
+#app>.card:nth-child(2){animation-delay:.035s}#app>.card:nth-child(3){animation-delay:.07s}#app>.card:nth-child(4){animation-delay:.105s}
+@media(min-width:600px){.litera-hero{padding:22px 28px 24px;min-height:340px}.litera-hero-grid{min-height:270px;grid-template-columns:1.25fr .75fr}.litera-object{height:230px}.litera-book{transform:scale(1.2) rotateY(-25deg) rotateX(4deg) rotateZ(-5deg)}.litera-book-shadow{transform:scale(1.2) rotate(-13deg)}}
+@media(max-width:380px){main{padding-left:13px;padding-right:13px}.litera-hero{padding:15px 14px 17px;min-height:280px}.litera-hero-grid{grid-template-columns:minmax(0,1.28fr) minmax(88px,.72fr);min-height:218px}.litera-title{font-size:clamp(2.05rem,8.4vw,2.6rem)}.litera-object{transform:scale(.88);transform-origin:center right}.litera-description{font-size:.72rem}.litera-hero-foot{font-size:.58rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ================= end LITERA redesign ================= */
+
+
+/* ===== LITERA 2.0 · Digital Library art direction ===== */
+:root{
+  --litera-paper:#F5F2EA;
+  --litera-ink:#252720;
+  --litera-sage:#71836B;
+  --litera-clay:#B87558;
+  --litera-blue:#8799A5;
+  --litera-lilac:#B4A9BB;
+}
+:root[data-theme=dark]{
+  --bg:#191B19;--card:#252823;--sub:#2C302A;--tx:#F0EBDD;--mu:#AAA99F;
+  --bd:#3A3D35;--ac:#84977A;--soft:#30382E;--ok:#9CAD8E;
+  --okbg:#2C362A;--okbd:#465541;--bad:#D39A83;--badbg:#392A25;--badbd:#65463A;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--tx);}
+header{box-shadow:0 5px 22px rgba(40,38,30,.025);}
+.tt b{letter-spacing:.19em;font-size:1.28rem;}
+main{transition:opacity .24s ease,transform .32s cubic-bezier(.2,.75,.25,1);}
+#app.litera-dragging{transition:none!important;will-change:transform;}
+#app.litera-settle{transition:transform .28s cubic-bezier(.2,.75,.25,1),opacity .28s ease;}
+#app.litera-enter{animation:litera-page-in .42s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes litera-page-in{from{opacity:.55;transform:translateX(16px) scale(.992)}to{opacity:1;transform:translateX(0) scale(1)}}
+
+/* Open-book hero object */
+.litera-open-object{height:205px!important;perspective:900px;}
+.litera-open-book{position:relative;width:172px;height:116px;display:flex;transform-style:preserve-3d;transform:rotateX(13deg) rotateZ(-7deg);filter:drop-shadow(0 16px 12px rgba(37,45,32,.16));animation:litera-open-float 6.5s ease-in-out infinite;}
+.litera-page{position:relative;flex:1;height:100%;overflow:hidden;background:linear-gradient(145deg,#FFFDF5,#E7E1D2);color:#35392F;padding:12px 9px 8px;box-shadow:inset 0 0 12px rgba(85,78,59,.08);}
+.litera-page-left{border-radius:7px 2px 2px 5px;transform-origin:right center;transform:rotateY(7deg);border-right:1px solid rgba(100,91,70,.22);}
+.litera-page-right{border-radius:2px 7px 5px 2px;transform-origin:left center;transform:rotateY(-5deg);background:linear-gradient(155deg,#F8F4E8,#E4DDCC);}
+.litera-book-binding{position:absolute;z-index:3;left:50%;top:2px;bottom:2px;width:5px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(90deg,#B5AA92,#756E5D,#D5CBB6);box-shadow:0 0 7px rgba(45,42,31,.2);}
+.litera-page-kicker{display:block;font-size:4px;letter-spacing:.14em;font-weight:800;color:#78816D;white-space:nowrap;}
+.litera-page strong{display:block;margin-top:11px;font-family:Georgia,serif;font-size:13px;line-height:.98;font-weight:500;letter-spacing:-.04em;}
+.litera-page-rule{display:block;width:65%;height:1px;background:#AAB09D;margin-top:7px;}
+.litera-page-lines{display:block;height:21px;margin-top:7px;opacity:.55;background:repeating-linear-gradient(to bottom,transparent 0 4px,#A9A596 4px 4.7px);}
+.litera-page-number{position:absolute;bottom:6px;right:9px;font-family:Georgia,serif;font-size:7px;color:#89907E;}
+.litera-page-ornament{display:block;width:25px;height:25px;margin:8px auto 0;border:1px solid #A8B09D;border-radius:50%;position:relative;}
+.litera-page-ornament:before,.litera-page-ornament:after{content:"";position:absolute;background:#A8B09D;left:50%;top:50%;transform:translate(-50%,-50%);}
+.litera-page-ornament:before{height:34px;width:1px}.litera-page-ornament:after{width:34px;height:1px}
+.litera-page-right strong{font-size:10px;margin-top:5px;text-align:center;line-height:1.12;}
+@keyframes litera-open-float{0%,100%{transform:translateY(0) rotateX(13deg) rotateZ(-7deg)}50%{transform:translateY(-7px) rotateX(10deg) rotateZ(-5deg)}}
+:root[data-theme=dark] .litera-page{background:linear-gradient(145deg,#E8E1D1,#CFC6B3);color:#34372F;}
+:root[data-theme=dark] .litera-page-right{background:linear-gradient(155deg,#E3DCCB,#C8BEA9);}
+
+/* More visual variety: section-specific editorial accents */
+body:has(nav [data-tab="exams"].on){--section-accent:var(--litera-clay);--section-soft:color-mix(in srgb,var(--litera-clay) 12%,var(--card));}
+body:has(nav [data-tab="errs"].on){--section-accent:#A85E43;--section-soft:color-mix(in srgb,#A85E43 10%,var(--card));}
+body:has(nav [data-tab="tropes"].on){--section-accent:var(--litera-blue);--section-soft:color-mix(in srgb,var(--litera-blue) 12%,var(--card));}
+#app>.card:not(.wk){position:relative;border-radius:22px;background:var(--card);box-shadow:0 12px 34px rgba(34,37,31,.045);}
+#app>.card:not(.wk):before{content:"";display:block;width:34px;height:3px;border-radius:9px;background:var(--section-accent,var(--litera-sage));margin:0 0 15px;opacity:.85;}
+#app>.card:not(.wk) h2{font-size:clamp(1.3rem,5vw,1.65rem);line-height:1.12;}
+#app>.card:not(.wk) .btn{background:var(--section-accent,var(--litera-sage));}
+#app>.card:not(.wk) .btn:focus-visible,nav button:focus-visible,.ic:focus-visible{outline:3px solid color-mix(in srgb,var(--section-accent,var(--litera-sage)) 45%,transparent);outline-offset:3px;}
+.wk .wn{background:color-mix(in srgb,var(--litera-sage) 13%,var(--card));color:var(--litera-sage);}
+.wk.done .wn{background:var(--litera-sage);color:#fff;}
+.wk .body{box-shadow:0 8px 24px rgba(35,38,31,.035);}
+#sb button.on{background:var(--section-accent,var(--litera-sage));border-color:var(--section-accent,var(--litera-sage));}
+nav button.on{background:var(--section-accent,var(--litera-sage));}
+nav button{min-height:44px;}
+/* Page-like theory and reference transitions */
+#tropes{background:var(--bg);perspective:1200px;}
+#tropes iframe{transform-origin:center left;animation:litera-iframe-in .38s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes litera-iframe-in{from{opacity:.35;transform:rotateY(-3deg) translateX(14px)}to{opacity:1;transform:rotateY(0) translateX(0)}}
+#quiz{animation:litera-page-in .28s ease both;}
+/* Fine details */
+.litera-section-label{letter-spacing:.17em;}
+.hr{border-top-color:color-mix(in srgb,var(--bd) 72%,transparent);}
+button,.card,.chip,.bm,.sel{-webkit-tap-highlight-color:transparent;}
+@media(max-width:390px){
+ .litera-open-object{transform:scale(.9);transform-origin:center right;}
+ .litera-open-book{width:154px;height:105px;}
+ .litera-page{padding:10px 7px 7px;}
+ .litera-page strong{font-size:11px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .litera-open-book,.litera-page,#app,.litera-hero{animation:none!important;transition:none!important;}
+}
+
 </style>
 </head>
 <body>
 <header>
-<div class="row"><div class="tt"><b>ЕНТ · Русская литература</b><span id="hs" class="mu"></span></div><button id="th" class="ic" type="button"></button></div>
+<div class="row"><div class="tt"><b class="litera-brand">L I T E R A</b><span class="mu litera-tagline">ЕНТ · Русская литература <span id="hs"></span></span></div><button class="ic" id="th" type="button"></button></div>
 <div class="row"><div class="bar"><i id="hb"></i></div></div>
 </header>
 <main id="app"></main>
-<div id="tropes" hidden><iframe id="tf" title="Справочник тропов"></iframe><iframe id="tf2" title="Справочник теории" hidden></iframe></div>
-<div id="quiz" hidden></div>
-<button id="fsb" hidden type="button">На весь экран</button>
+<div hidden="" id="tropes"><iframe id="tf" title="Справочник тропов"></iframe><iframe hidden="" id="tf2" title="Справочник теории"></iframe></div>
+<div hidden="" id="quiz"></div>
+<button hidden="" id="fsb" type="button">На весь экран</button>
 <nav>
 <button data-tab="plan" type="button">План</button>
 <button data-tab="exams" type="button">Экзамены</button>
@@ -351,8 +546,8 @@ function theory(){return`<section class="card pad"><h2>Тест по всей т
 function render(){const s=stats();$("#hs").textContent=`Прочитано ${s.r} из ${s.a} · Разобрано ${s.d}`;$("#hb").style.width=s.r/s.a*100+"%";
 $$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab==tab));const th=tab=="tropes",fr=th&&(S.sub=="ref"||S.sub=="rd");$("#sb").hidden=!th;$$("#sb button").forEach(b=>b.classList.toggle("on",b.dataset.sub==S.sub));
 $("#app").hidden=fr;$("#tropes").hidden=!fr;$("#fsb").hidden=!fr;if(!fr)document.body.classList.remove("fs");
-if(fr){const isRef=S.sub=="ref",f=$(isRef?"#tf":"#tf2"),o=$(isRef?"#tf2":"#tf");o.hidden=true;f.hidden=false;if(!f.dataset.l){f.dataset.l=1;f.onload=()=>f.contentWindow.postMessage({ent_theme:S.theme},"*");f.srcdoc=isRef?TROPES:THEORY_REF}layout();return}
-$("#app").innerHTML=tab=="plan"?plan():tab=="exams"?exams():tab=="errs"?errs():theory();layout()}
+if(fr){const isRef=S.sub=="ref",f=$(isRef?"#tf":"#tf2"),o=$(isRef?"#tf2":"#tf");o.hidden=true;f.hidden=false;if(!f.dataset.l){f.dataset.l=1;f.onload=()=>f.contentWindow.postMessage({ent_theme:S.theme},"*");f.srcdoc=isRef?TROPES:THEORY_REF}layout();window.__literaSyncDecorations?.();return}
+$("#app").innerHTML=tab=="plan"?plan():tab=="exams"?exams():tab=="errs"?errs():theory();layout();window.__literaSyncDecorations?.()}
 $("header").insertAdjacentHTML("beforeend",'<div class="row" id="sb" hidden style="gap:6px;margin-top:8px"><button data-sub="ref" type="button">Тропы</button><button data-sub="rd" type="button">Теория ЕНТ</button><button data-sub="tt" type="button">Тесты</button></div>');
 $("#sb").onclick=e=>{const b=e.target.closest("button");if(b){S.sub=b.dataset.sub;save();render()}};
 $("#fsb").onclick=()=>{const f=document.body.classList.toggle("fs");$("#fsb").textContent=f?"Свернуть":"На весь экран";layout()};
@@ -373,5 +568,157 @@ else if(d.rd)return go("Роды и направления",choose(WK.filter(y=>
 render()};
 render();layout();
 </script>
+<script>/* LITERA interaction + editorial layer. Original study logic remains untouched. */
+(function(){
+  const app=document.getElementById('app');
+  const nav=document.querySelector('nav');
+  if(!app||!nav)return;
+
+  const heroHTML=`<section class="litera-hero" id="litera-hero" aria-label="LITERA — подготовка к ЕНТ">
+    <div class="litera-hero-top"><span>Платформа подготовки к ЕНТ</span><span>Русская литература · 2027</span></div>
+    <div class="litera-hero-grid">
+      <div class="litera-hero-copy">
+        <p class="litera-eyebrow">ЧИТАЙ · ПОНИМАЙ · ЗАПОМИНАЙ</p>
+        <h1 class="litera-title">Литература.<br><em>Глубже, чем</em><br>просто текст.</h1>
+        <p class="litera-description">Твой маршрут по произведениям, авторам и литературным смыслам. Спокойно, последовательно, в своём темпе.</p>
+        <div class="litera-hero-foot"><span class="litera-foot-dot"></span><span>ТВОЙ УЧЕБНЫЙ МАРШРУТ</span></div>
+      </div>
+      <div class="litera-object litera-open-object" aria-hidden="true">
+        <div class="litera-book-shadow"></div>
+        <div class="litera-open-book">
+          <div class="litera-page litera-page-left">
+            <span class="litera-page-kicker">LITERA · 2027</span>
+            <strong>Слово<br>за словом</strong>
+            <i class="litera-page-rule"></i>
+            <span class="litera-page-lines"></span>
+            <span class="litera-page-number">01</span>
+          </div>
+          <div class="litera-page litera-page-right">
+            <span class="litera-page-kicker">РУССКАЯ ЛИТЕРАТУРА</span>
+            <i class="litera-page-ornament"></i>
+            <strong>Читай.<br>Понимай.<br>Открывай.</strong>
+            <span class="litera-page-lines"></span>
+            <span class="litera-page-number">02</span>
+          </div>
+          <span class="litera-book-binding"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="litera-section-label" id="litera-section-label">ТВОЯ ПРОГРАММА</div>`;
+
+  function syncHero(){
+    const isPlan=!!nav.querySelector('[data-tab="plan"].on')&&!app.hidden;
+    const hero=document.getElementById('litera-hero');
+    const label=document.getElementById('litera-section-label');
+    if(isPlan){if(!hero)app.insertAdjacentHTML('afterbegin',heroHTML);}
+    else {if(hero)hero.remove();if(label)label.remove();}
+  }
+
+  const artMarkup={
+    exams:`<section class="litera-art litera-art-exams" data-section="exams" aria-label="Подготовка к экзаменам"><div class="litera-art-copy"><span>ВРЕМЯ СОБРАТЬ МЫСЛИ</span><h2>Знание любит<br>тишину и точность.</h2><p>Сосредоточься на задаче. Остальное подождёт.</p><blockquote>«Порядок в мыслях начинается с одного вопроса»</blockquote></div><div class="litera-scene scene-desk" aria-hidden="true"><i class="desk-paper"></i><i class="desk-book"></i><i class="desk-pencil"></i><i class="desk-hourglass"><b></b></i><i class="scene-glow"></i></div></section>`,
+    errs:`<section class="litera-art litera-art-errors" data-section="errs" aria-label="Журнал ошибок"><div class="litera-art-copy"><span>ЛИЧНЫЙ ЧИТАТЕЛЬСКИЙ ДНЕВНИК</span><h2>Ошибка — это<br>тоже подсказка.</h2><p>Возвращайся к сложному, пока оно не станет понятным.</p><blockquote>«Понимание начинается там, где замечена ошибка»</blockquote></div><div class="litera-scene scene-journal" aria-hidden="true"><i class="journal-sheet"><b></b><b></b><b></b><b></b><em></em></i><i class="journal-pencil"></i><i class="journal-glass"></i><i class="scene-glow"></i></div></section>`,
+    tropes:`<section class="litera-art litera-art-theory" data-section="tropes" aria-label="Теория литературы"><div class="litera-art-copy"><span>МАЛЕНЬКАЯ БИБЛИОТЕКА СМЫСЛОВ</span><h2>У каждого слова<br>есть своя история.</h2><p>Открывай приёмы, жанры и литературные формы.</p><blockquote>«Слово — это дверь в целый мир»</blockquote></div><div class="litera-scene scene-library" aria-hidden="true"><i class="library-book book-one"></i><i class="library-book book-two"></i><i class="library-page"></i><i class="library-glass"></i><i class="scene-glow"></i></div></section>`
+  };
+
+  const css=document.createElement('style');
+  css.textContent=`
+    html,body{overflow-x:hidden!important;max-width:100%;}
+    #app{min-width:0;max-width:100%;overflow-x:clip;}
+    #app>*{max-width:100%;}
+    .litera-art{position:relative;isolation:isolate;display:flex;align-items:center;min-height:245px;margin:8px 0 26px;padding:22px 20px;border:1px solid color-mix(in srgb,var(--bd) 72%,transparent);border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#e8e5d9 0%,#d7d5c8 52%,#c9cbbd 100%);box-shadow:0 18px 42px rgba(41,45,34,.10);}
+    .litera-art:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 76% 48%,rgba(255,255,255,.72),transparent 42%),linear-gradient(115deg,rgba(255,255,255,.42),transparent 52%);}
+    .litera-art:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -25px 55px rgba(64,66,50,.07);}
+    .litera-art-copy{position:relative;z-index:4;width:min(62%,390px);padding:4px 0;color:#30372d;}
+    .litera-art-copy>span{font-size:.58rem;letter-spacing:.16em;font-weight:850;color:#65735d;}
+    .litera-art-copy h2{font-family:Georgia,serif;font-size:clamp(1.55rem,6.4vw,2.3rem);font-weight:500;line-height:1.02;letter-spacing:-.045em;margin:12px 0 10px;color:#293329;}
+    .litera-art-copy p{font-size:.78rem;line-height:1.5;color:#596052;margin:0;max-width:270px;}
+    .litera-art-copy blockquote{margin:13px 0 0;padding-left:10px;border-left:2px solid #9a9d83;font:italic .76rem/1.4 Georgia,serif;color:#73765f;max-width:245px;}
+    .litera-scene{position:absolute;z-index:1;right:-2%;top:0;width:53%;height:100%;perspective:700px;pointer-events:none;}
+    .scene-glow{position:absolute;width:76%;height:65%;right:3%;top:17%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(30px);}
+    /* Exams: layered study objects, with the same dimensional paper language as the hero book. */
+    .scene-desk{transform:rotate(-2deg);}
+    .desk-paper{position:absolute;right:7%;top:23%;width:68%;height:61%;border-radius:4px 10px 8px 4px;background:linear-gradient(135deg,#fffdf4,#e8e2d2);transform:rotateY(-19deg) rotateZ(8deg);box-shadow:8px 14px 24px rgba(46,48,36,.2),inset 0 0 0 1px rgba(130,119,91,.16);}
+    .desk-paper:before{content:"";position:absolute;inset:15% 12%;background:repeating-linear-gradient(to bottom,transparent 0 12px,rgba(114,121,99,.22) 13px 14px);}
+    .desk-book{position:absolute;right:2%;bottom:13%;width:54%;height:18%;border-radius:5px 10px 9px 4px;background:linear-gradient(100deg,#4e624c,#849078 48%,#40543f);transform:rotateZ(-11deg) rotateY(-20deg);box-shadow:0 12px 17px rgba(42,49,37,.27);}
+    .desk-book:after{content:"";position:absolute;left:8%;right:4%;bottom:-6px;height:8px;background:repeating-linear-gradient(to bottom,#eee8d9 0 2px,#c8c1af 2px 3px);border-radius:0 0 6px 6px;}
+    .desk-pencil{position:absolute;right:17%;top:17%;width:5px;height:68%;border-radius:8px;background:linear-gradient(90deg,#8c583c,#d2a27a,#75462e);transform:rotate(24deg);box-shadow:2px 5px 9px #777568;}
+    .desk-hourglass{position:absolute;right:4%;top:22%;width:28px;height:62px;border:3px solid rgba(108,98,74,.7);border-radius:14px 14px 12px 12px;transform:rotate(8deg);background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.08));box-shadow:0 8px 16px rgba(52,52,41,.16);}
+    .desk-hourglass:before,.desk-hourglass:after{content:"";position:absolute;left:2px;right:2px;height:3px;background:#9c8d6b;border-radius:4px;}.desk-hourglass:before{top:3px}.desk-hourglass:after{bottom:3px}.desk-hourglass b{position:absolute;left:8px;top:22px;width:8px;height:19px;background:linear-gradient(#c4a76c,#e0c88e);clip-path:polygon(0 0,100% 0,55% 50%,100% 100%,0 100%,45% 50%);}
+    /* Errors: an open, floating notebook rather than a stock banner. */
+    .scene-journal{transform:rotate(2deg);}
+    .journal-sheet{position:absolute;right:2%;top:17%;width:75%;height:69%;border-radius:9px 17px 15px 5px;background:linear-gradient(115deg,#f9f5e9,#e5dfce);transform:rotateY(-23deg) rotateZ(-7deg);box-shadow:10px 16px 24px rgba(52,47,37,.2),inset 0 0 0 1px rgba(130,113,81,.2);}
+    .journal-sheet:before{content:"";position:absolute;left:9%;top:0;bottom:0;width:2px;background:rgba(177,105,79,.45);}
+    .journal-sheet b{position:relative;display:block;height:2px;margin:13px 12% 0 18%;background:rgba(103,117,91,.28);}.journal-sheet b:nth-child(2){width:68%}.journal-sheet b:nth-child(3){width:75%}.journal-sheet b:nth-child(4){width:51%}
+    .journal-sheet em{position:absolute;right:12%;bottom:18%;width:35%;height:17%;border:2px solid rgba(174,104,78,.6);border-radius:50%;transform:rotate(-13deg);}
+    .journal-pencil{position:absolute;right:13%;top:14%;width:6px;height:76%;border-radius:8px;background:linear-gradient(90deg,#6b503e,#c49b72,#77543d);transform:rotate(27deg);box-shadow:3px 6px 10px rgba(40,40,32,.25);}
+    .journal-glass{position:absolute;right:1%;bottom:12%;width:45px;height:45px;border:5px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(174,186,163,.25);box-shadow:0 8px 16px rgba(44,49,39,.18);}
+    /* Theory: stacked book spines + translucent manuscript leaf. */
+    .scene-library{transform:rotate(-3deg);}
+    .library-book{position:absolute;bottom:15%;height:70%;width:22%;border-radius:5px 8px 5px 3px;box-shadow:7px 11px 18px rgba(41,46,35,.2),inset 5px 0 8px rgba(255,255,255,.2);}
+    .book-one{right:14%;background:linear-gradient(90deg,#405640,#819078 45%,#53694f);transform:rotate(9deg) translateY(-5px);}
+    .book-two{right:34%;height:62%;background:linear-gradient(90deg,#9b684f,#d0a17f 48%,#865b45);transform:rotate(-8deg);}
+    .library-book:after{content:"";position:absolute;left:17%;right:17%;top:13%;bottom:13%;border:1px solid rgba(242,231,204,.62);border-radius:2px;}
+    .library-page{position:absolute;right:0;top:12%;width:52%;height:70%;border-radius:3px 12px 12px 3px;background:linear-gradient(125deg,rgba(255,255,246,.88),rgba(223,218,199,.58));transform:rotateY(-22deg) rotateZ(8deg);box-shadow:7px 12px 22px rgba(44,48,36,.17);}
+    .library-page:before{content:"";position:absolute;inset:18% 14%;background:repeating-linear-gradient(to bottom,transparent 0 10px,rgba(101,111,86,.24) 11px 12px);}
+    .library-glass{position:absolute;right:4%;top:4%;width:75px;height:75px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.18);box-shadow:inset 0 0 18px rgba(255,255,255,.55),0 8px 20px rgba(46,48,36,.1);}
+    .litera-art-errors{background:linear-gradient(130deg,#e9e1d4,#d5d4c6 62%,#c8cdbf)}
+    .litera-art-theory{background:linear-gradient(130deg,#e4e5d9,#d3d9cd 58%,#c7d0c3)}
+    .litera-art-exams{background:linear-gradient(130deg,#e9e4d8,#d8d7c9 60%,#c9cdbf)}
+    .litera-art[hidden]{display:none!important}
+    main{min-width:0;max-width:100%;overflow-x:clip;}
+    .litera-brand{font-family:Georgia,serif;font-size:1.08rem;letter-spacing:.20em;font-weight:700;white-space:nowrap;color:var(--tx)}
+    .litera-tagline{font-size:.68rem;letter-spacing:.02em;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+    .litera-page-enter{animation:litera-page-enter .25s ease both;}
+    @keyframes litera-page-enter{from{opacity:.72;transform:translateX(9px)}to{opacity:1;transform:translateX(0)}}
+    @media(max-width:430px){.litera-art{min-height:220px;padding:18px 16px;border-radius:22px}.litera-art-copy{width:68%}.litera-art-copy h2{font-size:clamp(1.42rem,6.1vw,1.85rem)}.litera-art-copy p{font-size:.72rem}.litera-art-copy blockquote{font-size:.68rem}.litera-scene{right:-8%;width:54%;transform:scale(.9) rotate(-2deg);transform-origin:center right}}
+    @media(max-width:350px){.litera-art-copy{width:73%}.litera-scene{right:-13%;opacity:.85}.litera-art-copy blockquote{max-width:190px}}
+    @media(prefers-reduced-motion:reduce){.litera-page-enter{animation:none!important}}
+  `;
+  document.head.appendChild(css);
+
+  function syncArt(){
+    const active=nav.querySelector('button[data-tab].on');
+    const key=active?active.dataset.tab:null;
+    const wanted=artMarkup[key]?key:null;
+    const current=app.querySelector('.litera-art');
+    if(current&&current.dataset.section!==wanted)current.remove();
+    if(wanted&&!app.querySelector('.litera-art'))app.insertAdjacentHTML('afterbegin',artMarkup[wanted]);
+  }
+  // Decorations are synchronized explicitly by render(), not by observing
+  // every DOM mutation. This prevents hero/art from being torn down and rebuilt
+  // when a study status button is pressed.
+  window.__literaSyncDecorations=()=>{syncHero();syncArt();};
+  syncHero();syncArt();
+
+  /* Horizontal tab swipe: vertical scrolling stays native; controls remain tappable. */
+  let start=null,locked=false,last=0;
+  const ignored='button,a,input,textarea,select,label,[contenteditable="true"],iframe,.opt,.chip,.wh,#quiz';
+  app.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||app.hidden||document.body.classList.contains('fs')||e.target.closest(ignored)){start=null;return;}
+    const t=e.touches[0];start={x:t.clientX,y:t.clientY,axis:null};locked=false;
+  },{passive:true});
+  app.addEventListener('touchmove',e=>{
+    if(!start||e.touches.length!==1)return;
+    const t=e.touches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;
+    if(!start.axis&&Math.max(Math.abs(dx),Math.abs(dy))>10)start.axis=Math.abs(dx)>Math.abs(dy)*1.35?'x':'y';
+    if(start.axis==='x'&&Math.abs(dx)>16){locked=true;e.preventDefault();}
+  },{passive:false});
+  function endSwipe(e){
+    if(!start)return;const s=start;start=null;if(!locked||s.axis!=='x')return;
+    const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+    const dx=t.clientX-s.x,dy=t.clientY-s.y;
+    if(Math.abs(dx)<72||Math.abs(dx)<Math.abs(dy)*1.35||Date.now()-last<450)return;
+    const tabs=[...nav.querySelectorAll('button[data-tab]')],i=tabs.findIndex(b=>b.classList.contains('on'));
+    const next=Math.max(0,Math.min(tabs.length-1,i+(dx<0?1:-1)));
+    if(next===i)return;last=Date.now();tabs[next].click();
+  }
+  app.addEventListener('touchend',endSwipe,{passive:true});
+  app.addEventListener('touchcancel',()=>{start=null;locked=false;},{passive:true});
+
+  // Re-bind iframe touch listeners only when same-origin reference panes load.
+  ['tf','tf2'].forEach(id=>{const frame=document.getElementById(id);if(frame)frame.addEventListener('load',()=>{try{frame.contentDocument.documentElement.style.overscrollBehaviorX='contain';}catch(_){}});});
+  window.addEventListener('resize',()=>nav.style.setProperty('--litera-viewport',window.innerHeight+'px'),{passive:true});
+})();</script>
 </body>
 </html>
