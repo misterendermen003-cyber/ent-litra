@@ -7374,10 +7374,10 @@ render();layout();
     z-index: 31; pointer-events: none; overflow: visible;
   }
   #litera-garland .wire {
-    position: absolute; left: -2%; right: -2%; top: 0; height: 28px;
+    position: absolute; left: -2%; right: -2%; top: 0; height: 34px;
     border-top: 2px solid rgba(130,145,126,.72);
     border-radius: 0 0 50% 50% / 0 0 100% 100%;
-    transform: translateY(-7px);
+    transform: translateY(-5px);
   }
   #litera-garland .bulb {
     --bulb-color: #f6c86b;
@@ -7403,10 +7403,30 @@ render();layout();
     box-shadow:0 0 8px var(--spark-color,#fff0b0);
     animation:litera-spark-pop .7s ease-out forwards;
   }
+  #litera-garland .shard {
+    position:absolute; width:3px; height:9px; border-radius:2px;
+    pointer-events:none; background:linear-gradient(180deg,#fff,var(--spark-color,#ffe6a3));
+    box-shadow:0 0 7px var(--spark-color,#ffe6a3);
+    animation:litera-glass-shard .85s cubic-bezier(.12,.72,.2,1) forwards;
+  }
+  #litera-garland .flash {
+    position:absolute; width:34px; height:34px; border-radius:50%;
+    pointer-events:none; border:2px solid rgba(255,245,205,.9);
+    box-shadow:0 0 18px 7px var(--spark-color,#ffe6a3);
+    animation:litera-glass-flash .38s ease-out forwards;
+  }
   @keyframes litera-bulb-glow { from{filter:brightness(.82)} to{filter:brightness(1.28)} }
   @keyframes litera-spark-pop {
     from{opacity:1;transform:translate(0,0) scale(1)}
     to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}
+  }
+  @keyframes litera-glass-shard {
+    from{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+    to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(.35)}
+  }
+  @keyframes litera-glass-flash {
+    from{opacity:.95;transform:translate(-50%,-50%) scale(.2)}
+    to{opacity:0;transform:translate(-50%,-50%) scale(1.7)}
   }
   @media(max-width:520px) {
     #litera-garland {height:38px}
@@ -7438,32 +7458,71 @@ render();layout();
   const colors = ['#ff7777','#ffd16e','#8ed7a2','#83b9ff','#d9a0ed','#ffc18b','#9de1dc','#f29ab5','#f4df83'];
   const count = window.innerWidth < 520 ? 9 : 13;
   const timers = new WeakMap();
+  // Audio is created only after a real tap, so browsers do not block autoplay.
+  function playGlassBreak() {
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    try {
+      const audio=new AudioCtx();
+      const now=audio.currentTime;
+      const length=Math.floor(audio.sampleRate*.13);
+      const buffer=audio.createBuffer(1,length,audio.sampleRate);
+      const data=buffer.getChannelData(0);
+      for(let n=0;n<length;n++) data[n]=(Math.random()*2-1)*(1-n/length);
+      const noise=audio.createBufferSource();
+      noise.buffer=buffer;
+      const filter=audio.createBiquadFilter();
+      filter.type='highpass';filter.frequency.setValueAtTime(1100,now);
+      const ng=audio.createGain();
+      ng.gain.setValueAtTime(.0001,now);ng.gain.exponentialRampToValueAtTime(.16,now+.008);
+      ng.gain.exponentialRampToValueAtTime(.0001,now+.13);
+      noise.connect(filter);filter.connect(ng);ng.connect(audio.destination);
+      noise.start(now);noise.stop(now+.14);
+      const tone=audio.createOscillator(),tg=audio.createGain();
+      tone.type='sine';tone.frequency.setValueAtTime(1450,now);
+      tone.frequency.exponentialRampToValueAtTime(420,now+.11);
+      tg.gain.setValueAtTime(.0001,now);tg.gain.exponentialRampToValueAtTime(.07,now+.006);
+      tg.gain.exponentialRampToValueAtTime(.0001,now+.12);
+      tone.connect(tg);tg.connect(audio.destination);tone.start(now);tone.stop(now+.13);
+      setTimeout(()=>audio.close().catch(()=>{}),350);
+    } catch(_) {}
+  }
   for (let i=0;i<count;i++) {
     const bulb = document.createElement('button');
     bulb.type = 'button';
     bulb.className = 'bulb';
     bulb.style.left = (4 + i * (92 / (count - 1))) + '%';
-    bulb.style.top = (5 + Math.sin(i / (count - 1) * Math.PI) * 15) + 'px';
+    // A shallow, gentle dip toward the middle of the garland.
+    bulb.style.top = (5 + Math.sin(i / (count - 1) * Math.PI) * 10) + 'px';
     bulb.style.setProperty('--bulb-color', colors[i % colors.length]);
     bulb.setAttribute('aria-label','Лопнуть новогоднюю лампочку');
     bulb.addEventListener('click', () => {
       if (bulb.classList.contains('is-burst')) return;
       bulb.classList.add('is-burst');
       bulb.setAttribute('aria-label','Лампочка лопнула. Скоро восстановится.');
+      playGlassBreak();
       if (!reduced) {
         const rect = bulb.getBoundingClientRect();
-        for (let j=0;j<9;j++) {
-          const spark = document.createElement('i');
-          const angle = Math.PI * 2 * j / 9;
-          const distance = 18 + Math.random() * 22;
-          spark.className = 'spark';
-          spark.style.left = (rect.left + rect.width/2) + 'px';
-          spark.style.top = (rect.top + rect.height/2) + 'px';
-          spark.style.setProperty('--dx',Math.cos(angle)*distance+'px');
-          spark.style.setProperty('--dy',Math.sin(angle)*distance+'px');
-          spark.style.setProperty('--spark-color',colors[i % colors.length]);
-          document.body.appendChild(spark);
-          spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+        const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+        const flash=document.createElement('i');
+        flash.className='flash';
+        flash.style.left=cx+'px';flash.style.top=cy+'px';
+        flash.style.setProperty('--spark-color',colors[i % colors.length]);
+        document.body.appendChild(flash);
+        flash.addEventListener('animationend',()=>flash.remove(),{once:true});
+        for (let j=0;j<15;j++) {
+          const shard = document.createElement('i');
+          const angle = Math.PI * 2 * j / 15 + (Math.random()-.5)*.28;
+          const distance = 24 + Math.random() * 34;
+          shard.className = j%3===0?'spark':'shard';
+          shard.style.left = cx + 'px';
+          shard.style.top = cy + 'px';
+          shard.style.setProperty('--dx',Math.cos(angle)*distance+'px');
+          shard.style.setProperty('--dy',Math.sin(angle)*distance+'px');
+          shard.style.setProperty('--spin',(Math.random()*300-150)+'deg');
+          shard.style.setProperty('--spark-color',colors[i % colors.length]);
+          document.body.appendChild(shard);
+          shard.addEventListener('animationend',()=>shard.remove(),{once:true});
         }
       }
       const timer = setTimeout(() => {
