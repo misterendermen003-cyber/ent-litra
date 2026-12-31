@@ -7362,77 +7362,178 @@ render();layout();
   window.addEventListener('resize',()=>nav.style.setProperty('--litera-viewport',window.innerHeight+'px'),{passive:true});
 })();</script>
 
-<!-- LITERA seasonal snow overlay: temporary, visual-only effect -->
-<style id="litera-snow-overlay">
+
+<!-- LITERA New Year details: dark-theme snowfall + interactive repairable lights -->
+<style id="litera-newyear-style">
   #litera-snow-overlay-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 2147483647;
-    opacity: .78;
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 20; opacity: 1;
   }
-  @media (prefers-reduced-motion: reduce) {
-    #litera-snow-overlay-canvas { display: none !important; }
+  #litera-garland {
+    position: fixed; left: 0; right: 0; top: 88px; height: 46px;
+    z-index: 31; pointer-events: none; overflow: visible;
+  }
+  #litera-garland .wire {
+    position: absolute; left: -2%; right: -2%; top: 0; height: 28px;
+    border-top: 2px solid rgba(130,145,126,.72);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    transform: translateY(-7px);
+  }
+  #litera-garland .bulb {
+    --bulb-color: #f6c86b;
+    position: absolute; top: 5px; width: 17px; height: 23px;
+    padding: 0; border: 0; border-radius: 45% 45% 50% 50%;
+    background: radial-gradient(circle at 35% 28%,rgba(255,255,255,.95),var(--bulb-color) 35%,color-mix(in srgb,var(--bulb-color) 72%,#352d24));
+    box-shadow: 0 0 7px color-mix(in srgb,var(--bulb-color) 75%,transparent), 0 0 15px color-mix(in srgb,var(--bulb-color) 45%,transparent);
+    cursor: pointer; pointer-events: auto; transform: translateX(-50%);
+    transition: opacity .18s, transform .18s, filter .18s;
+    animation: litera-bulb-glow 2.8s ease-in-out infinite alternate;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #litera-garland .bulb:before {
+    content:""; position:absolute; width:7px; height:5px; top:-4px; left:5px;
+    border-radius:2px 2px 0 0; background:#7c8774;
+  }
+  #litera-garland .bulb:nth-of-type(3n){animation-delay:-.8s}
+  #litera-garland .bulb:nth-of-type(4n){animation-delay:-1.5s}
+  #litera-garland .bulb.is-burst { opacity:0; transform:translateX(-50%) scale(.12); pointer-events:none; }
+  #litera-garland .spark {
+    position:absolute; width:5px; height:5px; border-radius:50%;
+    pointer-events:none; background:var(--spark-color,#fff0b0);
+    box-shadow:0 0 8px var(--spark-color,#fff0b0);
+    animation:litera-spark-pop .7s ease-out forwards;
+  }
+  @keyframes litera-bulb-glow { from{filter:brightness(.82)} to{filter:brightness(1.28)} }
+  @keyframes litera-spark-pop {
+    from{opacity:1;transform:translate(0,0) scale(1)}
+    to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}
+  }
+  @media(max-width:520px) {
+    #litera-garland {height:38px}
+    #litera-garland .bulb {width:14px;height:19px}
+    #litera-garland .bulb:before {left:4px;width:6px}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #litera-snow-overlay-canvas {display:none!important}
+    #litera-garland .bulb {animation:none!important;transition:none!important}
+    #litera-garland .spark {animation:none!important;display:none!important}
   }
 </style>
-<script id="litera-snow-overlay-script">
+<script id="litera-newyear-script">
 (() => {
   'use strict';
-  const now = new Date();
-  const start = new Date(2026, 11, 31, 0, 0, 0);
-  const end = new Date(2027, 0, 16, 0, 0, 0);
-  if (now < start || now >= end || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const today = new Date();
+  const start = new Date(2026, 11, 31);
+  const end = new Date(2027, 0, 16);
+  const activeSeason = today >= start && today < end;
+  if (!activeSeason) return;
 
+  // Clickable festive bulbs: each one pops, then quietly repairs itself.
+  const garland = document.createElement('div');
+  garland.id = 'litera-garland';
+  garland.setAttribute('aria-label', 'Новогодняя гирлянда. Нажмите на лампочку, чтобы лопнуть её.');
+  garland.innerHTML = '<div class="wire" aria-hidden="true"></div>';
+  const colors = ['#ff7777','#ffd16e','#8ed7a2','#83b9ff','#d9a0ed','#ffc18b','#9de1dc','#f29ab5','#f4df83'];
+  const count = window.innerWidth < 520 ? 9 : 13;
+  const timers = new WeakMap();
+  for (let i=0;i<count;i++) {
+    const bulb = document.createElement('button');
+    bulb.type = 'button';
+    bulb.className = 'bulb';
+    bulb.style.left = (4 + i * (92 / (count - 1))) + '%';
+    bulb.style.top = (5 + Math.sin(i / (count - 1) * Math.PI) * 15) + 'px';
+    bulb.style.setProperty('--bulb-color', colors[i % colors.length]);
+    bulb.setAttribute('aria-label','Лопнуть новогоднюю лампочку');
+    bulb.addEventListener('click', () => {
+      if (bulb.classList.contains('is-burst')) return;
+      bulb.classList.add('is-burst');
+      bulb.setAttribute('aria-label','Лампочка лопнула. Скоро восстановится.');
+      if (!reduced) {
+        const rect = bulb.getBoundingClientRect();
+        for (let j=0;j<9;j++) {
+          const spark = document.createElement('i');
+          const angle = Math.PI * 2 * j / 9;
+          const distance = 18 + Math.random() * 22;
+          spark.className = 'spark';
+          spark.style.left = (rect.left + rect.width/2) + 'px';
+          spark.style.top = (rect.top + rect.height/2) + 'px';
+          spark.style.setProperty('--dx',Math.cos(angle)*distance+'px');
+          spark.style.setProperty('--dy',Math.sin(angle)*distance+'px');
+          spark.style.setProperty('--spark-color',colors[i % colors.length]);
+          document.body.appendChild(spark);
+          spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+        }
+      }
+      const timer = setTimeout(() => {
+        bulb.classList.remove('is-burst');
+        bulb.setAttribute('aria-label','Лопнуть новогоднюю лампочку');
+      }, 2800);
+      timers.set(bulb,timer);
+    });
+    garland.appendChild(bulb);
+  }
+  document.body.appendChild(garland);
+
+  function positionGarland() {
+    const header = document.querySelector('header');
+    if (header) garland.style.top = Math.max(68, header.getBoundingClientRect().bottom - 3) + 'px';
+  }
+  positionGarland();
+  window.addEventListener('resize',positionGarland,{passive:true});
+  window.addEventListener('scroll',positionGarland,{passive:true});
+
+  // Snowfall is deliberately restricted to the dark theme.
   const canvas = document.createElement('canvas');
   canvas.id = 'litera-snow-overlay-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(canvas);
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) { canvas.remove(); return; }
-
-  let width = 0, height = 0, flakes = [], frame = 0, last = 0;
-  const rand = (min, max) => Math.random() * (max - min) + min;
-  const makeFlake = (initial = false) => ({
-    x: rand(0, width), y: initial ? rand(-height, height) : rand(-35, -8),
-    radius: rand(1.1, 2.7), speed: rand(0.32, 0.85), drift: rand(-0.2, 0.2),
-    sway: rand(0.35, 1.1), phase: rand(0, Math.PI * 2), alpha: rand(0.28, 0.72)
-  });
-
+  canvas.setAttribute('aria-hidden','true');
+  const ctx = canvas.getContext('2d',{alpha:true});
+  if (!ctx || reduced) return;
+  let width=0,height=0,flakes=[],raf=0,last=0;
+  const rand=(a,b)=>Math.random()*(b-a)+a;
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = window.innerWidth; height = window.innerHeight;
-    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.max(22, Math.min(52, Math.round(width / 25)));
-    flakes = Array.from({ length: count }, () => makeFlake(true));
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.max(38,Math.min(76,Math.round(width/17)));
+    flakes=Array.from({length:n},()=>({
+      x:rand(0,width),y:rand(-height,height),r:rand(1.35,3.1),
+      v:rand(.48,1.15),drift:rand(-.22,.22),phase:rand(0,6.28),
+      alpha:rand(.48,.88),sway:rand(.5,1.25)
+    }));
   }
-  function draw(time) {
-    frame = requestAnimationFrame(draw);
-    if (document.hidden) return;
-    const delta = last ? Math.min((time - last) / 16.67, 2) : 1;
-    last = time; ctx.clearRect(0, 0, width, height);
-    for (const f of flakes) {
-      f.phase += 0.009 * f.sway * delta;
-      f.y += f.speed * delta;
-      f.x += (f.drift + Math.sin(f.phase) * 0.3) * delta;
-      if (f.y > height + 10) Object.assign(f, makeFlake(false));
-      if (f.x < -10) f.x = width + 10;
-      if (f.x > width + 10) f.x = -10;
+  function render(time) {
+    raf=requestAnimationFrame(render);
+    if(document.hidden || root.dataset.theme!=='dark') { last=0; return; }
+    const dt=last?Math.min((time-last)/16.67,2):1;last=time;
+    ctx.clearRect(0,0,width,height);
+    for(const f of flakes) {
+      f.phase+=.012*f.sway*dt;f.y+=f.v*dt;
+      f.x+=(f.drift+Math.sin(f.phase)*.34)*dt;
+      if(f.y>height+8){f.y=-8;f.x=rand(0,width)}
+      if(f.x<-8)f.x=width+8;if(f.x>width+8)f.x=-8;
       ctx.beginPath();
-      ctx.fillStyle = 'rgba(245, 250, 255,' + f.alpha + ')';
-      ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle='rgba(245,249,255,'+f.alpha+')';
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+      if(f.r>2.25) {
+        ctx.strokeStyle='rgba(245,249,255,'+(f.alpha*.52)+')';
+        ctx.lineWidth=.7;ctx.beginPath();
+        ctx.moveTo(f.x-f.r*1.45,f.y);ctx.lineTo(f.x+f.r*1.45,f.y);
+        ctx.moveTo(f.x,f.y-f.r*1.45);ctx.lineTo(f.x,f.y+f.r*1.45);ctx.stroke();
+      }
     }
   }
+  document.body.appendChild(canvas);
   resize();
-  window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('visibilitychange', () => { last = 0; });
-  frame = requestAnimationFrame(draw);
-  window.addEventListener('pagehide', () => cancelAnimationFrame(frame), { once: true });
+  window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',()=>{last=0});
+  raf=requestAnimationFrame(render);
+  window.addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
 })();
 </script>
+
 
 </body>
 </html>
