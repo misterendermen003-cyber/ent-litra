@@ -7396,7 +7396,12 @@ render();layout();
   }
   #litera-garland .bulb:nth-of-type(3n){animation-delay:-.8s}
   #litera-garland .bulb:nth-of-type(4n){animation-delay:-1.5s}
-  #litera-garland .bulb.is-burst { opacity:0; transform:translateX(-50%) scale(.12); pointer-events:none; }
+  #litera-garland .bulb.is-burst { opacity:0; transform:translateX(-50%) scale(.12); filter:brightness(4) saturate(0); pointer-events:none; }
+  #litera-garland .bulb.is-burst:after {
+    content:"";position:absolute;inset:-9px;border-radius:50%;
+    border:2px solid #fff4c2;box-shadow:0 0 18px 8px #ffcf70;
+    animation:litera-bulb-core-flash .24s ease-out forwards;
+  }
   #litera-garland .spark {
     position:absolute; width:5px; height:5px; border-radius:50%;
     pointer-events:none; background:var(--spark-color,#fff0b0);
@@ -7410,10 +7415,21 @@ render();layout();
     animation:litera-glass-shard .85s cubic-bezier(.12,.72,.2,1) forwards;
   }
   #litera-garland .flash {
-    position:absolute; width:34px; height:34px; border-radius:50%;
-    pointer-events:none; border:2px solid rgba(255,245,205,.9);
-    box-shadow:0 0 18px 7px var(--spark-color,#ffe6a3);
-    animation:litera-glass-flash .38s ease-out forwards;
+    position:absolute; width:42px; height:42px; border-radius:50%;
+    pointer-events:none; border:3px solid rgba(255,255,235,.98);
+    box-shadow:0 0 24px 12px var(--spark-color,#ffe6a3),0 0 55px 20px rgba(255,205,105,.55);
+    animation:litera-glass-flash .42s ease-out forwards;
+  }
+  #litera-garland .arc {
+    position:absolute;width:var(--len);height:2px;transform-origin:left center;
+    pointer-events:none;background:linear-gradient(90deg,#fff,#baf6ff 55%,transparent);
+    box-shadow:0 0 5px #fff,0 0 12px #8deaff;
+    animation:litera-electric-arc .32s steps(2,end) forwards;
+  }
+  #litera-garland .shockwave {
+    position:absolute;width:12px;height:12px;border:2px solid #fff4c8;border-radius:50%;
+    pointer-events:none;box-shadow:0 0 15px #ffd77d;
+    animation:litera-shockwave .5s ease-out forwards;
   }
   @keyframes litera-bulb-glow { from{filter:brightness(.82)} to{filter:brightness(1.28)} }
   @keyframes litera-spark-pop {
@@ -7425,9 +7441,13 @@ render();layout();
     to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(.35)}
   }
   @keyframes litera-glass-flash {
-    from{opacity:.95;transform:translate(-50%,-50%) scale(.2)}
-    to{opacity:0;transform:translate(-50%,-50%) scale(1.7)}
+    0%{opacity:1;transform:translate(-50%,-50%) scale(.15)}
+    35%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+    100%{opacity:0;transform:translate(-50%,-50%) scale(2.5)}
   }
+  @keyframes litera-bulb-core-flash {0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(2.4)}}
+  @keyframes litera-electric-arc {0%{opacity:1}35%{opacity:.2}60%{opacity:1}100%{opacity:0}}
+  @keyframes litera-shockwave {from{opacity:1;transform:translate(-50%,-50%) scale(.2)}to{opacity:0;transform:translate(-50%,-50%) scale(6)}}
   @media(max-width:520px) {
     #litera-garland {height:38px}
     #litera-garland .bulb {width:14px;height:19px}
@@ -7459,32 +7479,35 @@ render();layout();
   const count = window.innerWidth < 520 ? 9 : 13;
   const timers = new WeakMap();
   // Audio is created only after a real tap, so browsers do not block autoplay.
+  let breakAudio=null;
   function playGlassBreak() {
     const AudioCtx=window.AudioContext||window.webkitAudioContext;
     if(!AudioCtx)return;
     try {
-      const audio=new AudioCtx();
+      const audio=breakAudio||(breakAudio=new AudioCtx());
+      if(audio.state==='suspended')audio.resume();
       const now=audio.currentTime;
-      const length=Math.floor(audio.sampleRate*.13);
-      const buffer=audio.createBuffer(1,length,audio.sampleRate);
-      const data=buffer.getChannelData(0);
-      for(let n=0;n<length;n++) data[n]=(Math.random()*2-1)*(1-n/length);
-      const noise=audio.createBufferSource();
-      noise.buffer=buffer;
-      const filter=audio.createBiquadFilter();
-      filter.type='highpass';filter.frequency.setValueAtTime(1100,now);
-      const ng=audio.createGain();
-      ng.gain.setValueAtTime(.0001,now);ng.gain.exponentialRampToValueAtTime(.16,now+.008);
-      ng.gain.exponentialRampToValueAtTime(.0001,now+.13);
-      noise.connect(filter);filter.connect(ng);ng.connect(audio.destination);
-      noise.start(now);noise.stop(now+.14);
-      const tone=audio.createOscillator(),tg=audio.createGain();
-      tone.type='sine';tone.frequency.setValueAtTime(1450,now);
-      tone.frequency.exponentialRampToValueAtTime(420,now+.11);
-      tg.gain.setValueAtTime(.0001,now);tg.gain.exponentialRampToValueAtTime(.07,now+.006);
-      tg.gain.exponentialRampToValueAtTime(.0001,now+.12);
-      tone.connect(tg);tg.connect(audio.destination);tone.start(now);tone.stop(now+.13);
-      setTimeout(()=>audio.close().catch(()=>{}),350);
+      const master=audio.createGain();master.gain.setValueAtTime(.82,now);master.connect(audio.destination);
+      // A sharp glassy crack, a low electrical pop, then several irregular crackles.
+      function noiseBurst(start,duration,volume,frequency,type='highpass') {
+        const size=Math.max(1,Math.floor(audio.sampleRate*duration));
+        const buffer=audio.createBuffer(1,size,audio.sampleRate),data=buffer.getChannelData(0);
+        for(let n=0;n<size;n++){const fade=1-n/size;data[n]=(Math.random()*2-1)*fade*fade;}
+        const src=audio.createBufferSource();src.buffer=buffer;
+        const filter=audio.createBiquadFilter();filter.type=type;filter.frequency.setValueAtTime(frequency,start);
+        const gain=audio.createGain();gain.gain.setValueAtTime(.0001,start);
+        gain.gain.exponentialRampToValueAtTime(volume,start+.003);
+        gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+        src.connect(filter);filter.connect(gain);gain.connect(master);src.start(start);src.stop(start+duration+.01);
+      }
+      noiseBurst(now,.24,.72,700);
+      noiseBurst(now+.012,.19,.48,180,'lowpass');
+      for(let k=0;k<7;k++)noiseBurst(now+.035+k*.027,.035+Math.random()*.035,.18+Math.random()*.12,1800+Math.random()*2200);
+      const pop=audio.createOscillator(),pg=audio.createGain();
+      pop.type='triangle';pop.frequency.setValueAtTime(180,now);pop.frequency.exponentialRampToValueAtTime(48,now+.16);
+      pg.gain.setValueAtTime(.0001,now);pg.gain.exponentialRampToValueAtTime(.42,now+.004);pg.gain.exponentialRampToValueAtTime(.0001,now+.18);
+      pop.connect(pg);pg.connect(master);pop.start(now);pop.stop(now+.19);
+      setTimeout(()=>{try{master.disconnect()}catch(_){}},700);
     } catch(_) {}
   }
   for (let i=0;i<count;i++) {
@@ -7510,19 +7533,30 @@ render();layout();
         flash.style.setProperty('--spark-color',colors[i % colors.length]);
         document.body.appendChild(flash);
         flash.addEventListener('animationend',()=>flash.remove(),{once:true});
-        for (let j=0;j<15;j++) {
+        const wave=document.createElement('i');wave.className='shockwave';
+        wave.style.left=cx+'px';wave.style.top=cy+'px';document.body.appendChild(wave);
+        wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+        for (let j=0;j<26;j++) {
           const shard = document.createElement('i');
-          const angle = Math.PI * 2 * j / 15 + (Math.random()-.5)*.28;
-          const distance = 24 + Math.random() * 34;
-          shard.className = j%3===0?'spark':'shard';
-          shard.style.left = cx + 'px';
-          shard.style.top = cy + 'px';
+          const angle = Math.PI * 2 * j / 26 + (Math.random()-.5)*.3;
+          const distance = 28 + Math.random() * 58;
+          shard.className = j%4===0?'spark':'shard';
+          shard.style.left = cx + 'px';shard.style.top = cy + 'px';
           shard.style.setProperty('--dx',Math.cos(angle)*distance+'px');
           shard.style.setProperty('--dy',Math.sin(angle)*distance+'px');
-          shard.style.setProperty('--spin',(Math.random()*300-150)+'deg');
+          shard.style.setProperty('--spin',(Math.random()*520-260)+'deg');
           shard.style.setProperty('--spark-color',colors[i % colors.length]);
           document.body.appendChild(shard);
           shard.addEventListener('animationend',()=>shard.remove(),{once:true});
+        }
+        // Short branching electric arcs around the socket.
+        for(let k=0;k<7;k++){
+          const arc=document.createElement('i');arc.className='arc';
+          arc.style.left=cx+'px';arc.style.top=cy+'px';
+          arc.style.setProperty('--len',(18+Math.random()*27)+'px');
+          arc.style.transform='rotate('+(k*360/7+Math.random()*24)+'deg)';
+          document.body.appendChild(arc);
+          arc.addEventListener('animationend',()=>arc.remove(),{once:true});
         }
       }
       const timer = setTimeout(() => {
