@@ -7619,6 +7619,19 @@ render();layout();
     }
   }
   document.body.appendChild(canvas);
+  // Keep the New Year decorations off the Theory/reference screen.
+  function syncNewYearVisibility() {
+    const active=document.querySelector('nav button[data-tab].on');
+    const isTheory=!!active && active.dataset.tab==='tropes';
+    garland.style.display=isTheory?'none':'';
+    canvas.style.display=isTheory?'none':'';
+    if(isTheory)ctx.clearRect(0,0,width,height);
+    last=0;
+  }
+  document.querySelectorAll('nav button[data-tab]').forEach(button=>{
+    button.addEventListener('click',()=>requestAnimationFrame(syncNewYearVisibility));
+  });
+  syncNewYearVisibility();
   resize();
   window.addEventListener('resize',resize,{passive:true});
   document.addEventListener('visibilitychange',()=>{last=0});
